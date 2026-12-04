@@ -81,7 +81,7 @@
         <div class="form-card reveal">
           <span class="eyebrow">Message rapide</span>
           <h2>Formulaire de contact</h2>
-          <form name="contact" method="POST" action="/merci/" class="form js-form" novalidate>
+          <form name="contact" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field" class="form js-form" novalidate>
             <input type="hidden" name="form-name" value="contact">
             <p class="hp"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
             <label>Nom<input name="nom" required autocomplete="name" placeholder="Votre nom complet"></label>
