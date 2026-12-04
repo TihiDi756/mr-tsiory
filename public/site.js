@@ -2,19 +2,34 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // Mobile menu toggle
+  // Mobile & tablet navigation drawer
   const burger = $('.burger');
   const menu = $('#menu');
+  const closeMenu = () => {
+    if (!menu || !burger) return;
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  };
+
   if (burger && menu) {
-    burger.onclick = () => {
+    burger.onclick = (e) => {
+      e.stopPropagation();
       const open = menu.classList.toggle('open');
       burger.setAttribute('aria-expanded', String(open));
     };
     $$('#menu a').forEach((a) => {
-      a.onclick = () => {
-        menu.classList.remove('open');
-        burger.setAttribute('aria-expanded', 'false');
-      };
+      a.onclick = closeMenu;
+    });
+    document.addEventListener('click', (e) => {
+      if (menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) {
+        closeMenu();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.classList.contains('open')) {
+        closeMenu();
+        burger.focus();
+      }
     });
   }
 
@@ -29,7 +44,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Subtle GPU-composited scroll reveals (never blocks above-the-fold content)
+  // Subtle GPU-composited scroll reveals
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const revealTargets = $$('.reveal');
   if (!reduceMotion && 'IntersectionObserver' in window && revealTargets.length) {
@@ -48,6 +63,59 @@
     revealTargets.forEach((el) => io.observe(el));
   } else {
     revealTargets.forEach((el) => el.classList.add('in'));
+  }
+
+  // Lightbox zoom for Food Profit 360 screenshots
+  const triggers = $$('[data-lightbox]');
+  if (triggers.length) {
+    const lb = document.createElement('div');
+    lb.className = 'lightbox';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-hidden', 'true');
+    lb.innerHTML =
+      '<div class="lightbox-dialog">' +
+      '<div class="lightbox-head"><span id="lb-title">Aperçu</span>' +
+      '<button type="button" class="lightbox-close" aria-label="Fermer l\'aperçu">Fermer ✕</button></div>' +
+      '<div class="lightbox-body"><img id="lb-img" alt=""></div>' +
+      '</div>';
+    document.body.appendChild(lb);
+
+    const lbImg = $('#lb-img', lb);
+    const lbTitle = $('#lb-title', lb);
+    const lbClose = $('.lightbox-close', lb);
+    let lastFocus = null;
+
+    const closeLightbox = () => {
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    };
+
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lastFocus = document.activeElement;
+        const src = btn.getAttribute('data-lightbox') || '';
+        const title = btn.getAttribute('data-caption') || 'Food Profit 360';
+        const img = $('img', btn);
+        lbImg.src = src;
+        lbImg.alt = img ? img.alt : title;
+        lbTitle.textContent = title;
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+      });
+    });
+
+    lbClose.addEventListener('click', closeLightbox);
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+    });
   }
 
   // Copy email button
