@@ -57,6 +57,7 @@ h1{font-size:clamp(2rem,3.8vw,3.15rem);font-weight:700}
 h2{font-size:clamp(1.5rem,2.6vw,2.15rem);font-weight:700}
 h3{font-size:1.18rem;font-weight:700}
 p,li{max-width:70ch}
+.plain li,.steps li,.values-grid li,.sector-grid li,.checks label{max-width:none}
 p{margin:0 0 1rem}
 .lead{font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.65;color:var(--mute)}
 
@@ -866,7 +867,6 @@ input[aria-invalid=true],textarea[aria-invalid=true],select[aria-invalid=true]{b
 .foot a{color:#D4DFEC;text-decoration:none;transition:color 160ms var(--ease)}
 .foot a:hover{color:#DFBC7C}
 .foot h2{
-  color:#fff;
   font-size:.86rem;
   letter-spacing:.08em;
   text-transform:uppercase;
@@ -939,7 +939,7 @@ html.anim-ready .reveal.in{
   .steps{grid-template-columns:repeat(3,1fr)}
   .steps.big{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:1120px){
+@media(max-width:1180px){
   .burger{display:inline-flex}
   #menu{
     display:none;
