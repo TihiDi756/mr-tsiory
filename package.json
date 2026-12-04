@@ -1,0 +1,16 @@
+{
+  "name": "mr-tsiory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MR TSIORY — Business Consulting & Management Systems",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node -e \"const fs=require('fs'); if(!fs.existsSync('public/index.html')) process.exit(1); console.log('Static site verified.');\"",
+    "lint": "node --check server.js && node --check public/site.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
